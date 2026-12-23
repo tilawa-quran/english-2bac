@@ -295,7 +295,7 @@
       '<div class="by">من حازم الزوز</div>' +
       '<div class="ded">إهداء: <b>لأخويا محمد خالد المتسيط الباشصيدلي</b></div>' +
       '<ul class="feats">' +
-      '<li><span class="b">&#10003;</span><span>كل كلمات المنهج مقسّمة على الوحدات والدروس</span></li>' +
+      '<li><span class="b">&#10003;</span><span>كلمات مختارة من دروس كتاب الوزارة، مقسّمة على الوحدات والدروس</span></li>' +
       '<li><span class="b">&#9835;</span><span>دوس على أي كلمة تسمع معناها بالعربي ونطقها بالإنجليزي بصوت مسجّل</span></li>' +
       '<li><span class="b">&#9998;</span><span>شرح القواعد بالعربي والإنجليزي، ومسموع كمان</span></li>' +
       '<li><span class="b">&#128269;</span><span>بحث فوري في الكلمات والمعاني</span></li>' +
@@ -317,11 +317,11 @@
   function renderAbout() {
     var html = bar('عن التطبيق', 'English 2 Bac', '#/');
     html += '<div class="about">' +
-      '<div class="row"><div class="k">إيه التطبيق</div><div class="v">تطبيق لكلمات وقواعد اللغة الإنجليزية للصف الثاني الثانوي (تانية بكالوريا) — الترم الأول. الكلمات مقسّمة على الوحدات والدروس، والدوس على أي كلمة بيشغّل معناها العربي ونطقها الإنجليزي بصوت مسجّل.</div></div>' +
+      '<div class="row"><div class="k">إيه التطبيق</div><div class="v">تطبيق لكلمات وقواعد اللغة الإنجليزية للصف الثاني الثانوي (تانية بكالوريا) — الترم الأول. الكلمات مختارة من دروس كتاب الوزارة (ومعاها كلمات إضافية من نفس الدرس)، مقسّمة على الوحدات والدروس، والدوس على أي كلمة بيشغّل معناها العربي ونطقها الإنجليزي بصوت مسجّل.</div></div>' +
       '<div class="row"><div class="k">مين عمله</div><div class="v">حازم الزوز</div></div>' +
       '<div class="row"><div class="k">المحتوى مبني على</div><div class="v ltr">English — Egyptian Baccalaureate, 2nd Year, Part 1 (Ministry of Education, 2026)</div></div>' +
-      '<div class="row"><div class="k">الإهداء</div><div class="v">لأخويا محمد خالد المتسيط الباشصيدلي</div></div>' +
-      '<div class="row"><div class="k">إصدار التطبيق</div><div class="v ltr">1.2</div></div>' +
+      '<div class="row"><div class="k">الكلمات من الكتاب / إضافية</div><div class="v ltr">87 / 118</div></div><div class="row"><div class="k">الإهداء</div><div class="v">لأخويا محمد خالد المتسيط الباشصيدلي</div></div>' +
+      '<div class="row"><div class="k">إصدار التطبيق</div><div class="v ltr">1.3</div></div>' +
       '<div class="row"><div class="k">الصوت</div><div class="v">صوت مسجّل داخل التطبيق، وشغال من غير إنترنت.</div></div>' +
       (IS_WEB ? '<div class="row"><div class="k">تحميل التطبيق</div><div class="v"><a href="English2Bac.apk" download style="color:var(--gold);font-weight:700">نزّل نسخة الأندرويد (13.7 م.ب)</a></div></div>' : '') +
       '<div class="btnrow"><div class="btn ghost" onclick="location.hash=\'#/intro\'">شوف شاشة البداية</div>' +
