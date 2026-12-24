@@ -1,6 +1,8 @@
 (function () {
   var app = document.getElementById('app');
-  var D = window.DATA || { units: [] };
+  var D = { meta: {}, units: [] };
+  // split grammar topics: one clip per part, played in order (works with either data.js scheme)
+  var GSPLIT = {"g-1-2-9.mp3":["g-1-2-9-1.mp3","g-1-2-9-2.mp3"],"g-2-2-0.mp3":["g-2-2-0-1.mp3","g-2-2-0-2.mp3"],"g-2-3-2.mp3":["g-2-3-2-1.mp3","g-2-3-2-2.mp3"],"g-3-4-0.mp3":["g-3-4-0-1.mp3","g-3-4-0-2.mp3"],"g-4-2-0.mp3":["g-4-2-0-1.mp3","g-4-2-0-2.mp3"],"g-5-1-1.mp3":["g-5-1-1-1.mp3","g-5-1-1-2.mp3"],"g-5-4-0.mp3":["g-5-4-0-1.mp3","g-5-4-0-2.mp3"]};
   var state = { tab: 'words', q: '' };
   // playback state: {kind:'word'|'lesson'|'gram', u, li, wi, gi, idx}
   var P = { kind: null, u: null, li: null, wi: null, gi: null, idx: 0, audio: null, timer: null };
@@ -157,7 +159,7 @@
 
   // ---------- home ----------
   function renderHome() {
-    var html = '<div class="hero"><div class="hero-row"><div class="grow">' +
+    var html = '<div class="hero"><img class="logo" src="logo.jpg" alt=""><div class="hero-row"><div class="grow">' +
       '<div class="kicker">English · 2<sup>nd</sup> Bac</div>' +
       '<h1>English 2 Bac</h1>' +
       '<p>كلمات وقواعد اللغة الإنجليزية للصف الثاني الثانوي — الفصل الدراسي الأول</p>' +
@@ -168,8 +170,8 @@
       '<div class="search"><input id="q" type="search" autocomplete="off" placeholder="ابحث عن كلمة أو معنى…" value="' + esc(state.q) + '"></div>' +
       '<div id="results"></div>' +
       (IS_WEB ? '<div class="dlcard"><div class="dct"><div class="dt">حمّل التطبيق</div>' +
-        '<div class="ds">نفس التطبيق على الهاتف — 13.1 م.ب · يعمل دون إنترنت</div></div>' +
-        '<a class="dlbtn" href="English2Bac.apk" download>&#8681; تنزيل</a></div>' : '') +
+        '<div class="ds">نفس التطبيق على الهاتف — 22.3 م.ب · يعمل دون إنترنت</div></div>' +
+        '<a class="dlbtn" href="English2Bac-1.5.apk" download>&#8681; تنزيل</a></div>' : '') +
       '<div class="units" id="units">';
     D.units.forEach(function (u) {
       html += '<div class="unit" onclick="location.hash=\'#/unit/' + u.id + '\'">' +
@@ -220,7 +222,7 @@
         (r.w.pos ? '<span class="pos">' + esc(r.w.pos) + '</span>' : '') + '</div>' +
         '<div class="m">' + esc(r.w.m) + '</div>' +
         '<div class="where" onclick="event.stopPropagation();location.hash=\'#/unit/' + r.u.id + '\'">' +
-        'وحدة ' + r.u.id + ' · ' + esc(r.l.ar) + '</div></div></div>';
+        'وحدة ' + r.u.id + ' · ' + esc(r.l.no) + '</div></div></div>';
     });
     html += '</div>';
     box.innerHTML = html;
@@ -231,55 +233,65 @@
   function renderUnit(id) {
     var u = unitById(id);
     if (!u) { location.hash = '#/'; return; }
-    var html = bar(u.en, u.ar, '#/');
-    html += '<div class="tabs">' +
-      '<div class="tab ' + (state.tab === 'words' ? 'on' : '') + '" onclick="__tab(\'words\')">الكلمات</div>' +
-      '<div class="tab ' + (state.tab === 'grammar' ? 'on' : '') + '" onclick="__tab(\'grammar\')">القواعد</div>' +
-      '</div>';
+    var html = bar(u.en, u.ar || '', '#/');
+    (u.lessons || []).forEach(function (l, i) {
+      html += '<div class="gram"><div class="row" onclick="location.hash=\'#/lesson/' + u.id + '/' + i + '\'">' +
+        '<div class="ttl"><div class="en">' + esc(l.no + '  ·  ' + l.en) + '</div>' +
+        '<div class="ar">' + (l.words || []).length + ' كلمة · ' + (l.grammar || []).length + ' قاعدة</div></div>' +
+        '<div class="chev">&#8250;</div></div></div>';
+    });
+    app.innerHTML = html;
+    syncUI();
+    window.scrollTo(0, 0);
+  }
 
-    if (state.tab === 'words') {
-      (u.lessons || []).forEach(function (l, i) {
-        html += '<div class="lesson"><h3><span class="idx">' + (u.id + '.' + (i + 1)) + '</span>' + esc(l.ar || '') + '</h3>' +
-          '<p class="sub">' + esc(l.en || '') + '</p>' +
-          '<div class="playless" data-u="' + u.id + '" data-li="' + i + '" onclick="__toggleLesson(' + u.id + ',' + i + ')">' +
-          '&#9654; اسمع كلمات الدرس</div>' +
-          '<div class="words">';
-        (l.words || []).forEach(function (w, j) {
-          html += '<div class="word" data-u="' + u.id + '" data-li="' + i + '" data-wi="' + j + '" ' +
-            'onclick="__toggleWord(' + u.id + ',' + i + ',' + j + ')">' +
-            '<div class="spk">&#128266;</div>' +
-            '<div class="txt"><div class="w">' + esc(w.w) +
-            (w.pos ? '<span class="pos">' + esc(w.pos) + '</span>' : '') + '</div>' +
-            '<div class="m">' + esc(w.m) + '</div></div></div>';
-        });
-        html += '</div></div>';
-      });
-    } else {
-      (u.grammar || []).forEach(function (g, i) {
-        html += '<div class="gram"><div class="row" onclick="location.hash=\'#/gram/' + u.id + '/' + i + '\'">' +
-          '<div class="ttl"><div class="en">' + esc(g.en) + '</div><div class="ar">' + esc(g.ar) + '</div></div>' +
+  function renderLesson(uid, li) {
+    var u = unitById(uid);
+    if (!u) { location.hash = '#/'; return; }
+    var l = (u.lessons || [])[li];
+    if (!l) { location.hash = '#/unit/' + uid; return; }
+    var html = bar(l.en, l.no, '#/unit/' + uid);
+    html += '<div class="playless" data-u="' + u.id + '" data-li="' + li + '" onclick="__toggleLesson(' + u.id + ',' + li + ')">' +
+      '&#9654; اسمع كلمات الدرس</div>' +
+      '<div class="words">';
+    (l.words || []).forEach(function (w, j) {
+      html += '<div class="word" data-u="' + u.id + '" data-li="' + li + '" data-wi="' + j + '" ' +
+        'onclick="__toggleWord(' + u.id + ',' + li + ',' + j + ')">' +
+        '<div class="spk">&#128266;</div>' +
+        '<div class="txt"><div class="w">' + esc(w.w) +
+        (w.pos ? '<span class="pos">' + esc(w.pos) + '</span>' : '') + '</div>' +
+        '<div class="m">' + esc(w.m) + '</div></div></div>';
+    });
+    html += '</div>';
+    if ((l.grammar || []).length) {
+      html += '<div class="secttl">القواعد</div>';
+      (l.grammar || []).forEach(function (g, ti) {
+        html += '<div class="gram"><div class="row" onclick="location.hash=\'#/gram/' + u.id + '/' + li + '/' + ti + '\'">' +
+          '<div class="ttl"><div class="en">' + esc(g.en) + '</div>' +
+          (g.ar ? '<div class="ar">' + esc(g.ar) + '</div>' : '') + '</div>' +
           '<div class="chev">&#8250;</div></div></div>';
       });
-      if (!(u.grammar || []).length) html += '<div class="empty">لا توجد قواعد في هذه الوحدة.</div>';
     }
     app.innerHTML = html;
     syncUI();
     window.scrollTo(0, 0);
   }
 
-  function renderGrammar(uid, gi) {
+  function renderGrammar(uid, li, ti) {
     var u = unitById(uid);
     if (!u) { location.hash = '#/'; return; }
-    var g = (u.grammar || [])[gi];
+    var l = (u.lessons || [])[li];
+    var g = l && (l.grammar || [])[ti];
     if (!g) { location.hash = '#/unit/' + uid; return; }
-    var html = bar(g.en, u.ar, '#/unit/' + uid);
-    html += '<div class="sheet"><h2>' + esc(g.en) + '</h2><p class="ar-title">' + esc(g.ar) + '</p>' +
-      '<div class="btnrow"><div class="btn" id="gramBtn" onclick="__toggleGram(' + uid + ',' + gi + ')">&#9654; اسمع الشرح</div></div>';
-    (g.points || []).forEach(function (p) {
-      html += '<div class="pair"><div class="a">' + esc(p.ar) + '</div><div class="e">' + esc(p.en) + '</div></div>';
-    });
-    (g.examples || []).forEach(function (ex) {
-      html += '<div class="ex">' + esc(ex.en) + (ex.ar ? '<div style="direction:rtl;text-align:right;color:#3C5A50;font-size:13px;margin-top:4px">' + esc(ex.ar) + '</div>' : '') + '</div>';
+    var html = bar(g.en, g.ar, '#/lesson/' + uid + '/' + li);
+    html += '<div class="sheet"><h2>' + esc(g.en) + '</h2>' +
+      (g.ar ? '<p class="ar-title">' + esc(g.ar) + '</p>' : '') +
+      '<div class="btnrow"><div class="btn" id="gramBtn" onclick="__toggleGram(' + uid + ',' + li + ',' + ti + ')">&#9654; اسمع الشرح</div></div>';
+    (g.rows || []).forEach(function (r) {
+      html += '<div class="pair">' + (r.sp ? '<div class="sp">' + esc(r.sp) + '</div>' : '') +
+        '<div class="a">' + esc(r.ar) + '</div>';
+      (r.ex || []).forEach(function (e) { html += '<div class="e">' + esc(e) + '</div>'; });
+      html += '</div>';
     });
     html += '</div>';
     app.innerHTML = html;
@@ -323,7 +335,7 @@
       '<div class="row"><div class="k">الكلمات من الكتاب / إضافية</div><div class="v ltr">87 / 118</div></div><div class="row"><div class="k">الإهداء</div><div class="v">لأخويا محمد خالد المتسيط الباشصيدلي</div></div>' +
       '<div class="row"><div class="k">إصدار التطبيق</div><div class="v ltr">1.4</div></div>' +
       '<div class="row"><div class="k">الصوت</div><div class="v">صوت مسجّل داخل التطبيق، ويعمل دون إنترنت.</div></div>' +
-      (IS_WEB ? '<div class="row"><div class="k">تحميل التطبيق</div><div class="v"><a href="English2Bac.apk" download style="color:var(--gold);font-weight:700">نزِّل نسخة الأندرويد (13.1 م.ب)</a></div></div>' : '') +
+      (IS_WEB ? '<div class="row"><div class="k">تحميل التطبيق</div><div class="v"><a href="English2Bac-1.5.apk" download style="color:var(--gold);font-weight:700">نزِّل نسخة الأندرويد (22.3 م.ب)</a></div></div>' : '') +
       '<div class="btnrow"><div class="btn ghost" onclick="location.hash=\'#/intro\'">اعرض شاشة البداية</div>' +
       '<div class="btn" onclick="__toggleTheme()">' + (getTheme() === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن') + '</div></div>' +
       '</div>';
@@ -341,7 +353,7 @@
     if (P.kind === 'word' && P.u === +uid && P.li === li && P.wi === wi) { stopPlayback(); return; }
     P.kind = 'word'; P.u = +uid; P.li = li; P.wi = wi; P.gi = null; P.idx = wi;
     syncUI();
-    playOne(audioPath('word', uid, li, wi), w.w, 'en', function () { stopPlayback(); });
+    playOne(w.audio, w.w, 'en', function () { stopPlayback(); });
   };
 
   window.__toggleLesson = function (uid, li) {
@@ -363,43 +375,50 @@
     P.idx = idx;
     syncUI();
     var w = words[idx];
-    playOne(audioPath('word', uid, li, idx), w.w, 'en', function () { stepLesson(uid, li, idx + 1); });
+    playOne(w.audio, w.w, 'en', function () { stepLesson(uid, li, idx + 1); });
   }
 
-  window.__toggleGram = function (uid, gi) {
+  window.__toggleGram = function (uid, li, ti) {
     var u = unitById(uid);
-    var g = u && (u.grammar || [])[gi];
+    var l = u && (u.lessons || [])[li];
+    var g = l && (l.grammar || [])[ti];
     if (!g) return;
-    if (P.kind === 'gram' && P.u === +uid && P.gi === gi) { stopPlayback(); return; }
-    P.kind = 'gram'; P.u = +uid; P.gi = gi; P.li = null; P.wi = null;
+    if (P.kind === 'gram' && P.u === +uid && P.li === li && P.gi === ti) { stopPlayback(); return; }
+    P.kind = 'gram'; P.u = +uid; P.gi = ti; P.li = li; P.wi = null;
     syncUI();
     var segs = [];
-    (g.points || []).forEach(function (p) {
-      segs.push({ lang: 'ar', text: p.ar, rate: '1.0' });
-      segs.push({ lang: 'en', text: p.en, rate: '0.95' });
+    (g.rows || []).forEach(function (r) {
+      if (r.ar) segs.push({ lang: 'ar', text: r.ar, rate: '1.0' });
+      (r.ex || []).forEach(function (e) { segs.push({ lang: 'en', text: e, rate: '0.95' }); });
     });
-    (g.examples || []).forEach(function (ex) { segs.push({ lang: 'en', text: ex.en, rate: '0.95' }); });
-    var path = audioPath('gram', uid, gi);
-    var a = new Audio(path);
+    var clips = [];
+    if (GSPLIT[g.audio]) { clips = GSPLIT[g.audio].slice(); }
+    else { if (g.audio) clips.push(g.audio); if (g.audio2) clips.push(g.audio2); }
     var fellBack = false;
-    a.onended = function () { stopPlayback(); };
-    a.onerror = function () {
+    function fallback() {
       if (fellBack) return; fellBack = true;
       ttsSeq(segs);
       P.timer = setTimeout(function () { stopPlayback(); }, Math.max(6000, segs.length * 3500));
-    };
-    clearAudio();
-    P.audio = a;
-    var pr = a.play();
-    if (pr && pr.catch) pr.catch(function (err) {
-      if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
-        setTimeout(function () { try { a.play(); } catch (e) {} }, 120);
-        return;
-      }
-      if (fellBack) return; fellBack = true;
-      ttsSeq(segs);
-      P.timer = setTimeout(function () { stopPlayback(); }, Math.max(6000, segs.length * 3500));
-    });
+    }
+    function playClip(i) {
+      if (i >= clips.length) { stopPlayback(); return; }
+      var a = new Audio(clips[i]);
+      var advanced = false;
+      a.onended = function () { if (advanced) return; advanced = true; playClip(i + 1); };
+      a.onerror = function () { fallback(); };
+      clearAudio();
+      P.audio = a;
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function (err) {
+        if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
+          setTimeout(function () { try { a.play(); } catch (e) {} }, 120);
+          return;
+        }
+        fallback();
+      });
+    }
+    if (!clips.length) { fallback(); return; }
+    playClip(0);
   };
 
   window.__stop = function () { stopPlayback(); };
@@ -408,7 +427,8 @@
     var h = location.hash.replace(/^#\/?/, '');
     var parts = h.split('/').filter(Boolean);
     if (parts[0] === 'unit' && parts[1]) { renderUnit(parts[1]); return; }
-    if (parts[0] === 'gram' && parts[1]) { renderGrammar(parts[1], parseInt(parts[2], 10)); return; }
+    if (parts[0] === 'lesson' && parts[1]) { renderLesson(parts[1], parseInt(parts[2], 10)); return; }
+    if (parts[0] === 'gram' && parts[1]) { renderGrammar(parts[1], parseInt(parts[2], 10), parseInt(parts[3], 10)); return; }
     if (parts[0] === 'search') { state.q = decodeURIComponent(parts.slice(1).join('/')); renderHome(); return; }
     if (parts[0] === 'intro') { renderIntro(); return; }
     if (parts[0] === 'about') { renderAbout(); return; }
@@ -417,8 +437,27 @@
 
   window.addEventListener('hashchange', route);
   window.onTtsStatus = function () {};
-  var seen = false;
-  try { seen = !!localStorage.getItem('intro_seen'); } catch (e) {}
-  if (!seen && !location.hash) { location.hash = '#/intro'; }
-  route();
+  function boot() {
+    var seen = false;
+    try { seen = !!localStorage.getItem('intro_seen'); } catch (e) {}
+    if (!seen && !location.hash) { location.hash = '#/intro'; }
+    route();
+  }
+  (function loadUnits() {
+    var left = 5;
+    function done() {
+      if (--left > 0) return;
+      var us = window.DATA_UNITS || {};
+      D.units = [1, 2, 3, 4, 5].map(function (i) { return us[i]; }).filter(Boolean);
+      if (window.DATA_META) D.meta = window.DATA_META;
+      boot();
+    }
+    for (var i = 1; i <= 5; i++) {
+      var sc = document.createElement('script');
+      sc.src = 'data-u' + i + '.js';
+      sc.onload = done;
+      sc.onerror = done;
+      document.head.appendChild(sc);
+    }
+  })();
 })();
