@@ -157,7 +157,7 @@
 
   // ---------- home ----------
   function renderHome() {
-    var html = '<div class="hero"><div class="hero-row"><div class="grow">' +
+    var html = '<div class="hero"><img class="logo" src="logo.jpg" alt=""><div class="hero-row"><div class="grow">' +
       '<div class="kicker">English · 2<sup>nd</sup> Bac</div>' +
       '<h1>English 2 Bac</h1>' +
       '<p>كلمات وقواعد اللغة الإنجليزية للصف الثاني الثانوي — الفصل الدراسي الأول</p>' +
@@ -220,7 +220,7 @@
         (r.w.pos ? '<span class="pos">' + esc(r.w.pos) + '</span>' : '') + '</div>' +
         '<div class="m">' + esc(r.w.m) + '</div>' +
         '<div class="where" onclick="event.stopPropagation();location.hash=\'#/unit/' + r.u.id + '\'">' +
-        'وحدة ' + r.u.id + ' · ' + esc(r.l.ar) + '</div></div></div>';
+        'وحدة ' + r.u.id + ' · ' + esc(r.l.no) + '</div></div></div>';
     });
     html += '</div>';
     box.innerHTML = html;
@@ -231,55 +231,65 @@
   function renderUnit(id) {
     var u = unitById(id);
     if (!u) { location.hash = '#/'; return; }
-    var html = bar(u.en, u.ar, '#/');
-    html += '<div class="tabs">' +
-      '<div class="tab ' + (state.tab === 'words' ? 'on' : '') + '" onclick="__tab(\'words\')">الكلمات</div>' +
-      '<div class="tab ' + (state.tab === 'grammar' ? 'on' : '') + '" onclick="__tab(\'grammar\')">القواعد</div>' +
-      '</div>';
+    var html = bar(u.en, u.ar || '', '#/');
+    (u.lessons || []).forEach(function (l, i) {
+      html += '<div class="gram"><div class="row" onclick="location.hash=\'#/lesson/' + u.id + '/' + i + '\'">' +
+        '<div class="ttl"><div class="en">' + esc(l.no + '  ·  ' + l.en) + '</div>' +
+        '<div class="ar">' + (l.words || []).length + ' كلمة · ' + (l.grammar || []).length + ' قاعدة</div></div>' +
+        '<div class="chev">&#8250;</div></div></div>';
+    });
+    app.innerHTML = html;
+    syncUI();
+    window.scrollTo(0, 0);
+  }
 
-    if (state.tab === 'words') {
-      (u.lessons || []).forEach(function (l, i) {
-        html += '<div class="lesson"><h3><span class="idx">' + (u.id + '.' + (i + 1)) + '</span>' + esc(l.ar || '') + '</h3>' +
-          '<p class="sub">' + esc(l.en || '') + '</p>' +
-          '<div class="playless" data-u="' + u.id + '" data-li="' + i + '" onclick="__toggleLesson(' + u.id + ',' + i + ')">' +
-          '&#9654; اسمع كلمات الدرس</div>' +
-          '<div class="words">';
-        (l.words || []).forEach(function (w, j) {
-          html += '<div class="word" data-u="' + u.id + '" data-li="' + i + '" data-wi="' + j + '" ' +
-            'onclick="__toggleWord(' + u.id + ',' + i + ',' + j + ')">' +
-            '<div class="spk">&#128266;</div>' +
-            '<div class="txt"><div class="w">' + esc(w.w) +
-            (w.pos ? '<span class="pos">' + esc(w.pos) + '</span>' : '') + '</div>' +
-            '<div class="m">' + esc(w.m) + '</div></div></div>';
-        });
-        html += '</div></div>';
-      });
-    } else {
-      (u.grammar || []).forEach(function (g, i) {
-        html += '<div class="gram"><div class="row" onclick="location.hash=\'#/gram/' + u.id + '/' + i + '\'">' +
-          '<div class="ttl"><div class="en">' + esc(g.en) + '</div><div class="ar">' + esc(g.ar) + '</div></div>' +
+  function renderLesson(uid, li) {
+    var u = unitById(uid);
+    if (!u) { location.hash = '#/'; return; }
+    var l = (u.lessons || [])[li];
+    if (!l) { location.hash = '#/unit/' + uid; return; }
+    var html = bar(l.en, l.no, '#/unit/' + uid);
+    html += '<div class="playless" data-u="' + u.id + '" data-li="' + li + '" onclick="__toggleLesson(' + u.id + ',' + li + ')">' +
+      '&#9654; اسمع كلمات الدرس</div>' +
+      '<div class="words">';
+    (l.words || []).forEach(function (w, j) {
+      html += '<div class="word" data-u="' + u.id + '" data-li="' + li + '" data-wi="' + j + '" ' +
+        'onclick="__toggleWord(' + u.id + ',' + li + ',' + j + ')">' +
+        '<div class="spk">&#128266;</div>' +
+        '<div class="txt"><div class="w">' + esc(w.w) +
+        (w.pos ? '<span class="pos">' + esc(w.pos) + '</span>' : '') + '</div>' +
+        '<div class="m">' + esc(w.m) + '</div></div></div>';
+    });
+    html += '</div>';
+    if ((l.grammar || []).length) {
+      html += '<div class="secttl">القواعد</div>';
+      (l.grammar || []).forEach(function (g, ti) {
+        html += '<div class="gram"><div class="row" onclick="location.hash=\'#/gram/' + u.id + '/' + li + '/' + ti + '\'">' +
+          '<div class="ttl"><div class="en">' + esc(g.en) + '</div>' +
+          (g.ar ? '<div class="ar">' + esc(g.ar) + '</div>' : '') + '</div>' +
           '<div class="chev">&#8250;</div></div></div>';
       });
-      if (!(u.grammar || []).length) html += '<div class="empty">لا توجد قواعد في هذه الوحدة.</div>';
     }
     app.innerHTML = html;
     syncUI();
     window.scrollTo(0, 0);
   }
 
-  function renderGrammar(uid, gi) {
+  function renderGrammar(uid, li, ti) {
     var u = unitById(uid);
     if (!u) { location.hash = '#/'; return; }
-    var g = (u.grammar || [])[gi];
+    var l = (u.lessons || [])[li];
+    var g = l && (l.grammar || [])[ti];
     if (!g) { location.hash = '#/unit/' + uid; return; }
-    var html = bar(g.en, u.ar, '#/unit/' + uid);
-    html += '<div class="sheet"><h2>' + esc(g.en) + '</h2><p class="ar-title">' + esc(g.ar) + '</p>' +
-      '<div class="btnrow"><div class="btn" id="gramBtn" onclick="__toggleGram(' + uid + ',' + gi + ')">&#9654; اسمع الشرح</div></div>';
-    (g.points || []).forEach(function (p) {
-      html += '<div class="pair"><div class="a">' + esc(p.ar) + '</div><div class="e">' + esc(p.en) + '</div></div>';
-    });
-    (g.examples || []).forEach(function (ex) {
-      html += '<div class="ex">' + esc(ex.en) + (ex.ar ? '<div style="direction:rtl;text-align:right;color:#3C5A50;font-size:13px;margin-top:4px">' + esc(ex.ar) + '</div>' : '') + '</div>';
+    var html = bar(g.en, g.ar, '#/lesson/' + uid + '/' + li);
+    html += '<div class="sheet"><h2>' + esc(g.en) + '</h2>' +
+      (g.ar ? '<p class="ar-title">' + esc(g.ar) + '</p>' : '') +
+      '<div class="btnrow"><div class="btn" id="gramBtn" onclick="__toggleGram(' + uid + ',' + li + ',' + ti + ')">&#9654; اسمع الشرح</div></div>';
+    (g.rows || []).forEach(function (r) {
+      html += '<div class="pair">' + (r.sp ? '<div class="sp">' + esc(r.sp) + '</div>' : '') +
+        '<div class="a">' + esc(r.ar) + '</div>';
+      (r.ex || []).forEach(function (e) { html += '<div class="e">' + esc(e) + '</div>'; });
+      html += '</div>';
     });
     html += '</div>';
     app.innerHTML = html;
@@ -341,7 +351,7 @@
     if (P.kind === 'word' && P.u === +uid && P.li === li && P.wi === wi) { stopPlayback(); return; }
     P.kind = 'word'; P.u = +uid; P.li = li; P.wi = wi; P.gi = null; P.idx = wi;
     syncUI();
-    playOne(audioPath('word', uid, li, wi), w.w, 'en', function () { stopPlayback(); });
+    playOne(w.audio, w.w, 'en', function () { stopPlayback(); });
   };
 
   window.__toggleLesson = function (uid, li) {
@@ -363,23 +373,23 @@
     P.idx = idx;
     syncUI();
     var w = words[idx];
-    playOne(audioPath('word', uid, li, idx), w.w, 'en', function () { stepLesson(uid, li, idx + 1); });
+    playOne(w.audio, w.w, 'en', function () { stepLesson(uid, li, idx + 1); });
   }
 
-  window.__toggleGram = function (uid, gi) {
+  window.__toggleGram = function (uid, li, ti) {
     var u = unitById(uid);
-    var g = u && (u.grammar || [])[gi];
+    var l = u && (u.lessons || [])[li];
+    var g = l && (l.grammar || [])[ti];
     if (!g) return;
-    if (P.kind === 'gram' && P.u === +uid && P.gi === gi) { stopPlayback(); return; }
-    P.kind = 'gram'; P.u = +uid; P.gi = gi; P.li = null; P.wi = null;
+    if (P.kind === 'gram' && P.u === +uid && P.li === li && P.gi === ti) { stopPlayback(); return; }
+    P.kind = 'gram'; P.u = +uid; P.gi = ti; P.li = li; P.wi = null;
     syncUI();
     var segs = [];
-    (g.points || []).forEach(function (p) {
-      segs.push({ lang: 'ar', text: p.ar, rate: '1.0' });
-      segs.push({ lang: 'en', text: p.en, rate: '0.95' });
+    (g.rows || []).forEach(function (r) {
+      if (r.ar) segs.push({ lang: 'ar', text: r.ar, rate: '1.0' });
+      (r.ex || []).forEach(function (e) { segs.push({ lang: 'en', text: e, rate: '0.95' }); });
     });
-    (g.examples || []).forEach(function (ex) { segs.push({ lang: 'en', text: ex.en, rate: '0.95' }); });
-    var path = audioPath('gram', uid, gi);
+    var path = g.audio;
     var a = new Audio(path);
     var fellBack = false;
     a.onended = function () { stopPlayback(); };
@@ -408,7 +418,8 @@
     var h = location.hash.replace(/^#\/?/, '');
     var parts = h.split('/').filter(Boolean);
     if (parts[0] === 'unit' && parts[1]) { renderUnit(parts[1]); return; }
-    if (parts[0] === 'gram' && parts[1]) { renderGrammar(parts[1], parseInt(parts[2], 10)); return; }
+    if (parts[0] === 'lesson' && parts[1]) { renderLesson(parts[1], parseInt(parts[2], 10)); return; }
+    if (parts[0] === 'gram' && parts[1]) { renderGrammar(parts[1], parseInt(parts[2], 10), parseInt(parts[3], 10)); return; }
     if (parts[0] === 'search') { state.q = decodeURIComponent(parts.slice(1).join('/')); renderHome(); return; }
     if (parts[0] === 'intro') { renderIntro(); return; }
     if (parts[0] === 'about') { renderAbout(); return; }
