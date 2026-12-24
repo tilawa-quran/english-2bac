@@ -8,13 +8,13 @@ window.DATA = {
   {
    "id": 1,
    "en": "Living Well in a Complex World",
-   "ar": "العيش كويس في عالم معقّد",
+   "ar": "الحياة الطيبة في عالم معقّد",
    "concept": "Well-being",
    "conceptAr": "الرفاهية",
    "lessons": [
     {
      "en": "Social Media and Self-Image",
-     "ar": "السوشيال ميديا وصورة النفس",
+     "ar": "وسائل التواصل الاجتماعي وصورة النفس",
      "words": [
       {
        "w": "self-image",
@@ -49,19 +49,19 @@ window.DATA = {
       {
        "w": "filter",
        "pos": "n",
-       "m": "فلتر / مؤثّر تعديل",
+       "m": "مرشِّح لتعديل الصور",
        "src": "curated"
       },
       {
        "w": "influencer",
        "pos": "n",
-       "m": "مؤثّر على السوشيال ميديا",
+       "m": "مؤثِّر على وسائل التواصل الاجتماعي",
        "src": "curated"
       },
       {
        "w": "curate",
        "pos": "v",
-       "m": "ينتقي ويعرض أفضل ما عنده",
+       "m": "ينتقي ويعرض أفضل ما لديه",
        "src": "curated"
       },
       {
@@ -109,13 +109,13 @@ window.DATA = {
       {
        "w": "mindfulness",
        "pos": "n",
-       "m": "الانتباه للحظة الحاضرة",
+       "m": "الانتباه إلى اللحظة الحاضرة",
        "src": "book"
       },
       {
        "w": "nutritionist",
        "pos": "n",
-       "m": "خبير تغذية",
+       "m": "أخصائي تغذية",
        "src": "book"
       },
       {
@@ -133,13 +133,13 @@ window.DATA = {
       {
        "w": "processed food",
        "pos": "n",
-       "m": "أكل مصنّع",
+       "m": "طعام مصنَّع",
        "src": "book"
       },
       {
        "w": "balanced diet",
        "pos": "n",
-       "m": "نظام أكل متوازن",
+       "m": "نظام غذائي متوازن",
        "src": "curated"
       },
       {
@@ -151,13 +151,13 @@ window.DATA = {
       {
        "w": "burnout",
        "pos": "n",
-       "m": "إنهاك وتعب شديد",
+       "m": "إنهاك وإجهاد شديد",
        "src": "curated"
       },
       {
        "w": "routine",
        "pos": "n",
-       "m": "روتين يومي",
+       "m": "نمط يومي معتاد",
        "src": "curated"
       },
       {
@@ -170,7 +170,7 @@ window.DATA = {
     },
     {
      "en": "Whose Responsibility Is It?",
-     "ar": "المسؤولية مسؤولية مين؟",
+     "ar": "لمن تقع المسؤولية؟",
      "words": [
       {
        "w": "agency",
@@ -181,7 +181,7 @@ window.DATA = {
       {
        "w": "self-efficacy",
        "pos": "n",
-       "m": "الإيمان بقدرتك على النجاح",
+       "m": "الإيمان بقدرة المرء على النجاح",
        "src": "book"
       },
       {
@@ -193,13 +193,13 @@ window.DATA = {
       {
        "w": "locus of control",
        "pos": "n",
-       "m": "إحساسك مين المتحكّم في حياتك",
+       "m": "إحساس المرء بمن يتحكّم في حياته",
        "src": "book"
       },
       {
        "w": "resilience",
        "pos": "n",
-       "m": "قدرة على الرجوع بعد الصعوبات",
+       "m": "القدرة على النهوض بعد الصعوبات",
        "src": "book"
       },
       {
@@ -211,7 +211,7 @@ window.DATA = {
       {
        "w": "disempowering",
        "pos": "adj",
-       "m": "بيخلي الواحد حاسس إنه مش قادر",
+       "m": "يُشعر المرء بأنه عاجز",
        "src": "book"
       },
       {
@@ -259,7 +259,7 @@ window.DATA = {
       {
        "w": "stigma",
        "pos": "n",
-       "m": "وصمة / نظرة سلبية",
+       "m": "وصمة اجتماعية / نظرة سلبية",
        "src": "curated"
       },
       {
@@ -301,7 +301,7 @@ window.DATA = {
       {
        "w": "cope with",
        "pos": "v",
-       "m": "يتعامل مع ويتحمّل",
+       "m": "يتعامل معه ويتحمّل",
        "src": "curated"
       },
       {
@@ -331,30 +331,30 @@ window.DATA = {
      "ar": "العبارات الوصفية والجمل الوصلية",
      "points": [
       {
-       "ar": "العبارة الوصفية تبدأ بفعل في صورة ing أو ed، وبتضيف تفصيل للجملة الأساسية",
+       "ar": "تبدأ العبارة الوصفية بفعل في صيغة ing أو ed، وتضيف تفصيلًا إلى الجملة الأساسية",
        "en": "A participial phrase begins with a verb in its -ing or -ed form and adds detail to the main clause."
       },
       {
-       "ar": "بتخلّي الجملة تشيل معلومات أكتر من غير ما تتلخبط",
+       "ar": "تتيح للجملة أن تحمل معلومات أكثر دون أن تفقد وضوحها",
        "en": "It lets you pack more information into a sentence without losing clarity."
       },
       {
-       "ar": "الجملة الوصلية بتستخدم who أو which أو that عشان تضيف معلومة عن اسم",
+       "ar": "تستخدم الجملة الوصلية who أو which أو that لإضافة معلومة عن اسم",
        "en": "A relative clause uses who, which or that to give more information about a noun."
       }
      ],
      "examples": [
       {
        "en": "Exercising regularly, people reduce the risk of serious diseases.",
-       "ar": "بممارسة الرياضة بانتظام، الناس بتقلّل خطر الأمراض الخطيرة"
+       "ar": "بممارسة الرياضة بانتظام، يقلّل الناس خطر الأمراض الخطيرة"
       },
       {
        "en": "Motivated by their health goals, many people adopt an active lifestyle.",
-       "ar": "مدفوعين بأهدافهم الصحية، ناس كتير بيتبنّوا نمط حياة نشيط"
+       "ar": "مدفوعين بأهدافهم الصحية، يتبنّى كثير من الناس نمط حياة نشيطًا"
       },
       {
        "en": "The article, which was published last week, discusses mental health.",
-       "ar": "المقال، اللي اتنشر الأسبوع اللي فات، بيناقش الصحة النفسية"
+       "ar": "المقال الذي نُشر الأسبوع الماضي يناقش الصحة النفسية"
       }
      ]
     },
@@ -363,30 +363,30 @@ window.DATA = {
      "ar": "الجمل الشرطية",
      "points": [
       {
-       "ar": "الشرط من النوع الأول بيوصف حاجة ممكن تحصل: if + مضارع بسيط، والنتيجة will + مصدر",
+       "ar": "يصف الشرط من النوع الأول أمرًا ممكن الحدوث: if + المضارع البسيط، والنتيجة will + المصدر",
        "en": "The first conditional describes a real possibility: if + present simple, and the result with will + base verb."
       },
       {
-       "ar": "الشرط من النوع الثاني بيوصف حاجة خيالية أو غير محتملة: if + ماضي بسيط، والنتيجة would + مصدر",
+       "ar": "يصف الشرط من النوع الثاني أمرًا خياليًا أو غير محتمل: if + الماضي البسيط، والنتيجة would + المصدر",
        "en": "The second conditional describes an unreal or unlikely situation: if + past simple, and the result with would + base verb."
       },
       {
-       "ar": "الشرط من النوع الثالث بيوصف حاجة مستحيلة لأنها حصلت خلاص في الماضي: if + had + التصريف التالت، والنتيجة would have + التصريف التالت",
+       "ar": "يصف الشرط من النوع الثالث أمرًا مستحيلًا لأنه وقع بالفعل في الماضي: if + had + التصريف الثالث، والنتيجة would have + التصريف الثالث",
        "en": "The third conditional describes an impossible past situation: if + had + past participle, and the result with would have + past participle."
       }
      ],
      "examples": [
       {
        "en": "If you sleep well, you will concentrate better in class.",
-       "ar": "لو نمت كويس، هتتركّز أحسن في الفصل"
+       "ar": "لو نمت جيدًا، لركّزت أفضل في الفصل"
       },
       {
        "en": "If I had more time, I would exercise every day.",
-       "ar": "لو كان عندي وقت أكتر، كنت هتمرّن كل يوم"
+       "ar": "لو كان لديّ وقت أكثر، لتمرّنت كل يوم"
       },
       {
        "en": "If they had asked for help, they would have felt better.",
-       "ar": "لو كانوا طلبوا مساعدة، كانوا حسّوا أحسن"
+       "ar": "لو كانوا طلبوا المساعدة، لشعروا بحال أفضل"
       }
      ]
     },
@@ -395,34 +395,34 @@ window.DATA = {
      "ar": "الأفعال الناقصة للنصيحة والالتزام",
      "points": [
       {
-       "ar": "should و ought to بيستخدموا للنصيحة",
+       "ar": "يُستخدم should و ought to لإعطاء النصيحة",
        "en": "Should and ought to are used to give advice."
       },
       {
-       "ar": "must بيدل على التزام قوي أو إحساس داخلي إن الحاجة ضرورية",
+       "ar": "يدل must على التزام قوي أو إحساس داخلي بضرورة الأمر",
        "en": "Must shows strong obligation or a personal feeling that something is necessary."
       },
       {
-       "ar": "have to بيدل على التزام جاي من برّه، زي قانون أو نظام",
+       "ar": "يدل have to على التزام يأتي من الخارج، كقانون أو نظام",
        "en": "Have to shows an obligation that comes from outside, like a rule or a law."
       },
       {
-       "ar": "mustn't معناها ممنوع، و don't have to معناها مش لازم",
+       "ar": "mustn't معناها ممنوع، أما don't have to فمعناها ليس لازمًا",
        "en": "Mustn't means it is forbidden, while don't have to means it is not necessary."
       }
      ],
      "examples": [
       {
        "en": "You should take a break from your phone before bed.",
-       "ar": "لازم تاخد بريك من الموبايل قبل ما تنام"
+       "ar": "عليك أن تأخذ استراحة من الهاتف قبل النوم"
       },
       {
        "en": "Students have to follow the school rules.",
-       "ar": "الطلبة ملزمين بقواعد المدرسة"
+       "ar": "الطلاب ملتزمون بقواعد المدرسة"
       },
       {
        "en": "You mustn't share your password with anyone.",
-       "ar": "ممنوع تشارك الباسورد مع أي حد"
+       "ar": "ممنوع مشاركة كلمة المرور مع أي شخص"
       }
      ]
     }
@@ -437,7 +437,7 @@ window.DATA = {
    "lessons": [
     {
      "en": "Screen Time and Young People",
-     "ar": "الوقت على الشاشات والشباب",
+     "ar": "الوقت أمام الشاشات والشباب",
      "words": [
       {
        "w": "screen time",
@@ -460,13 +460,13 @@ window.DATA = {
       {
        "w": "fulfilling",
        "pos": "adj",
-       "m": "بيخليك راضي ومبسوط",
+       "m": "يُشعرك بالرضا والسعادة",
        "src": "book"
       },
       {
        "w": "mindful",
        "pos": "adj",
-       "m": "واعي ومتنبّه للحظة الحاضرة",
+       "m": "واعٍ ومتنبّه للحظة الحاضرة",
        "src": "book"
       },
       {
@@ -484,7 +484,7 @@ window.DATA = {
       {
        "w": "addictive",
        "pos": "adj",
-       "m": "بيخلق إدمان",
+       "m": "يُحدِث إدمانًا",
        "src": "book"
       },
       {
@@ -496,7 +496,7 @@ window.DATA = {
       {
        "w": "digital detox",
        "pos": "n",
-       "m": "بريك من الشاشات",
+       "m": "انقطاع مؤقت عن الشاشات",
        "src": "curated"
       },
       {
@@ -544,7 +544,7 @@ window.DATA = {
       {
        "w": "rehearsal",
        "pos": "n",
-       "m": "بروفة قبل العرض",
+       "m": "تدريب قبل العرض",
        "src": "book"
       },
       {
@@ -647,7 +647,7 @@ window.DATA = {
     },
     {
      "en": "Not Exactly a Relaxing Day",
-     "ar": "مش يوم مريح بالظبط",
+     "ar": "ليس يومًا مريحًا تمامًا",
      "words": [
       {
        "w": "insisted",
@@ -658,13 +658,13 @@ window.DATA = {
       {
        "w": "wore on",
        "pos": "v",
-       "m": "الوقت عدّي ببطء وتعب",
+       "m": "مضى الوقت ببطء وتعب",
        "src": "book"
       },
       {
        "w": "struggled to keep up",
        "pos": "v",
-       "m": "اتعب وهو بيحاول يلحق",
+       "m": "تعب وهو يحاول اللحاق",
        "src": "book"
       },
       {
@@ -718,30 +718,30 @@ window.DATA = {
      "ar": "المقارنة والتفضيل",
      "points": [
       {
-       "ar": "الصفة القصيرة بتاخد er و est، والصفة الطويلة بتاخد more و most",
+       "ar": "تأخذ الصفة القصيرة er و est، وتأخذ الصفة الطويلة more و most",
        "en": "Short adjectives take -er and -est, while longer adjectives take more and most."
       },
       {
-       "ar": "بنستخدم than مع المقارنة، و the مع التفضيل",
+       "ar": "نستخدم than مع المقارنة، و the مع التفضيل",
        "en": "We use than with comparatives and the with superlatives."
       },
       {
-       "ar": "much و a lot و slightly بتقوّي أو تضعّف المقارنة",
+       "ar": "تقوّي much و a lot و slightly المقارنة أو تضعفها",
        "en": "Much, a lot and slightly make a comparison stronger or weaker."
       }
      ],
      "examples": [
       {
        "en": "My brother is older than me.",
-       "ar": "أخويا أكبر مني"
+       "ar": "أخي أكبر مني"
       },
       {
        "en": "Ali's car is certainly better, but it's much more expensive.",
-       "ar": "عربية علي أكيد أحسن، بس أغلى بكتير"
+       "ar": "سيارة علي أفضل بالتأكيد، لكنها أغلى بكثير"
       },
       {
        "en": "This is the most relaxing activity I know.",
-       "ar": "دي أكتر نشاط مريح أعرفه"
+       "ar": "هذا أكثر نشاط مريح أعرفه"
       }
      ]
     },
@@ -750,30 +750,30 @@ window.DATA = {
      "ar": "الاسم الفعلي والمصدر",
      "points": [
       {
-       "ar": "بعض الأفعال بيجي بعدها فعل بصيغة ing، زي enjoy و avoid و suggest",
+       "ar": "بعض الأفعال يأتي بعدها فعل بصيغة ing، مثل enjoy و avoid و suggest",
        "en": "Some verbs are followed by the -ing form, such as enjoy, avoid and suggest."
       },
       {
-       "ar": "أفعال تانية بيجي بعدها to + مصدر، زي want و decide و hope",
+       "ar": "وأفعال أخرى يأتي بعدها to + المصدر، مثل want و decide و hope",
        "en": "Other verbs are followed by to + infinitive, such as want, decide and hope."
       },
       {
-       "ar": "الفعل اللي بيبدأ الجملة بياخد صيغة ing",
+       "ar": "الفعل الذي يبدأ الجملة يأخذ صيغة ing",
        "en": "A verb that starts a sentence takes the -ing form."
       }
      ],
      "examples": [
       {
        "en": "I enjoy cycling with my friends.",
-       "ar": "أنا بستمتع إني أسوق عجلة مع أصحابي"
+       "ar": "أستمتع بقيادة الدراجة مع أصدقائي"
       },
       {
        "en": "She decided to join the art club.",
-       "ar": "هي قرّرت تنضم لنادي الفنون"
+       "ar": "قرّرت أن تنضم إلى نادي الفنون"
       },
       {
        "en": "Swimming is good for your back.",
-       "ar": "العوم كويس لضهرك"
+       "ar": "السباحة مفيدة لظهرك"
       }
      ]
     },
@@ -782,30 +782,30 @@ window.DATA = {
      "ar": "المضارع التام",
      "points": [
       {
-       "ar": "المضارع التام بيربط حاجة حصلت في الماضي بحاجة مهمة دلوقتي: have أو has + التصريف التالت",
+       "ar": "يربط المضارع التام حدثًا وقع في الماضي بأمر مهم الآن: have أو has + التصريف الثالث",
        "en": "The present perfect connects something that happened in the past to something important now: have or has + past participle."
       },
       {
-       "ar": "بنستخدمه مع for لفترة زمنية، و since لنقطة بداية",
+       "ar": "نستخدمه مع for للدلالة على مدة، ومع since للدلالة على نقطة بداية",
        "en": "We use it with for for a period of time and since for a starting point."
       },
       {
-       "ar": "مع just و already و yet و ever و never",
+       "ar": "ويُستخدم مع just و already و yet و ever و never",
        "en": "It is common with just, already, yet, ever and never."
       }
      ],
      "examples": [
       {
        "en": "I have played football since I was ten.",
-       "ar": "أنا بلعب كورة من وأنا عندي عشر سنين"
+       "ar": "ألعب كرة القدم منذ أن كان عمري عشر سنوات"
       },
       {
        "en": "She has just finished her homework.",
-       "ar": "هي خلّصت الواجب دلوقتي حالًا"
+       "ar": "لقد أنهت الواجب للتو"
       },
       {
        "en": "Have you ever tried painting?",
-       "ar": "عمرك جرّبت ترسم؟"
+       "ar": "هل جرّبت الرسم يومًا؟"
       }
      ]
     }
@@ -886,7 +886,7 @@ window.DATA = {
     },
     {
      "en": "The Museum as a Storyteller",
-     "ar": "المتحف كراوي حكايات",
+     "ar": "المتحف راوي الحكايات",
      "words": [
       {
        "w": "artifact",
@@ -946,7 +946,7 @@ window.DATA = {
     },
     {
      "en": "The Viral Past",
-     "ar": "الماضي اللي انتشر على السوشيال",
+     "ar": "الماضي الذي انتشر على وسائل التواصل",
      "words": [
       {
        "w": "media literacy",
@@ -975,7 +975,7 @@ window.DATA = {
       {
        "w": "consistently",
        "pos": "adv",
-       "m": "بشكل ثابت على طول",
+       "m": "بشكل ثابت دائمًا",
        "src": "book"
       },
       {
@@ -1012,7 +1012,7 @@ window.DATA = {
     },
     {
      "en": "Social Media and Historical Events",
-     "ar": "السوشيال ميديا والأحداث التاريخية",
+     "ar": "وسائل التواصل الاجتماعي والأحداث التاريخية",
      "words": [
       {
        "w": "excavation",
@@ -1077,30 +1077,30 @@ window.DATA = {
      "ar": "المبني للمجهول",
      "points": [
       {
-       "ar": "بنستخدم المبني للمجهول لما الفاعل مش مهم أو مش معروف",
+       "ar": "نستخدم المبني للمجهول عندما لا يكون الفاعل مهمًا أو غير معروف",
        "en": "We use the passive when the doer is unknown or not important."
       },
       {
-       "ar": "التكوين: be + التصريف التالت للفعل",
+       "ar": "التكوين: be + التصريف الثالث للفعل",
        "en": "The form is be + past participle."
       },
       {
-       "ar": "الزمن بيتحدّد من تصريف be: is dug, was discovered, has been restored",
+       "ar": "يتحدّد الزمن من تصريف be: is dug, was discovered, has been restored",
        "en": "The tense comes from the verb be: is dug, was discovered, has been restored."
       }
      ],
      "examples": [
       {
        "en": "The temple was discovered in 1900.",
-       "ar": "المعبد اتكشف سنة ١٩٠٠"
+       "ar": "اكتُشف المعبد سنة ١٩٠٠"
       },
       {
        "en": "The artifacts are kept in a controlled room.",
-       "ar": "القطع الأثرية بتتحفظ في أوضة بظروف متحكّم فيها"
+       "ar": "تُحفظ القطع الأثرية في غرفة ذات ظروف متحكَّم فيها"
       },
       {
        "en": "The photos have been shared thousands of times.",
-       "ar": "الصور اتشاركت آلاف المرات"
+       "ar": "شُوركت الصور آلاف المرات"
       }
      ]
     },
@@ -1109,26 +1109,26 @@ window.DATA = {
      "ar": "الكلام المنقول",
      "points": [
       {
-       "ar": "لما ننقل كلام حد، بنرجّع الزمن خطوة للوراء: مضارع يبقى ماضي، وماضي يبقى ماضي تام",
+       "ar": "عند نقل كلام أحدهم نُرجِع الزمن خطوة إلى الوراء: المضارع يصبح ماضيًا، والماضي يصبح ماضيًا تامًا",
        "en": "When we report someone's words, the tense moves one step back: present becomes past, and past becomes past perfect."
       },
       {
-       "ar": "الضمائر بتتغيّر حسب اللي بيتكلم",
+       "ar": "تتغيّر الضمائر حسب المتكلم",
        "en": "Pronouns change according to the speaker."
       },
       {
-       "ar": "بنستخدم said that في الخبر، و asked في السؤال",
+       "ar": "نستخدم said that في الخبر، و asked في السؤال",
        "en": "We use said that for statements and asked for questions."
       }
      ],
      "examples": [
       {
        "en": "The curator said that the statue was very fragile.",
-       "ar": "أمين المتحف قال إن التمثال كان هش جدًا"
+       "ar": "قال أمين المتحف إن التمثال كان هشًا جدًا"
       },
       {
        "en": "She asked if the exhibition was open.",
-       "ar": "هي سألت إذا كان المعرض مفتوح"
+       "ar": "سألت هل كان المعرض مفتوحًا"
       }
      ]
     },
@@ -1137,22 +1137,22 @@ window.DATA = {
      "ar": "الماضي التام",
      "points": [
       {
-       "ar": "الماضي التام بيوصف حاجة حصلت قبل حاجة تانية في الماضي: had + التصريف التالت",
+       "ar": "يصف الماضي التام حدثًا وقع قبل حدث آخر في الماضي: had + التصريف الثالث",
        "en": "The past perfect describes something that happened before another past event: had + past participle."
       },
       {
-       "ar": "بيتستخدم مع before و after و already",
+       "ar": "يُستخدم مع before و after و already",
        "en": "It is common with before, after and already."
       }
      ],
      "examples": [
       {
        "en": "The team had finished the excavation before the rain started.",
-       "ar": "الفريق كان خلّص الحفر قبل ما المطر يبدأ"
+       "ar": "كان الفريق قد أنهى الحفر قبل أن يبدأ المطر"
       },
       {
        "en": "She had never seen a submerged city before that dive.",
-       "ar": "هي ماكانتش شافت مدينة غارقة قبل الغطسة دي"
+       "ar": "لم تكن قد رأت مدينة غارقة قبل هذه الغطسة"
       }
      ]
     }
@@ -1167,7 +1167,7 @@ window.DATA = {
    "lessons": [
     {
      "en": "Food Waste",
-     "ar": "هدر الأكل",
+     "ar": "هدر الطعام",
      "words": [
       {
        "w": "storage",
@@ -1190,7 +1190,7 @@ window.DATA = {
       {
        "w": "recommendations",
        "pos": "n",
-       "m": "توصيات ونصايح",
+       "m": "توصيات ونصائح",
        "src": "book"
       },
       {
@@ -1202,7 +1202,7 @@ window.DATA = {
       {
        "w": "leftover",
        "pos": "n",
-       "m": "باقي الأكل",
+       "m": "بقايا الطعام",
        "src": "book"
       },
       {
@@ -1233,7 +1233,7 @@ window.DATA = {
     },
     {
      "en": "Beyond the Brand",
-     "ar": "أبعد من الماركة",
+     "ar": "أبعد من العلامة التجارية",
      "words": [
       {
        "w": "preference",
@@ -1250,13 +1250,13 @@ window.DATA = {
       {
        "w": "brand",
        "pos": "n",
-       "m": "ماركة / اسم تجاري",
+       "m": "علامة تجارية / اسم تجاري",
        "src": "book"
       },
       {
        "w": "loyalty",
        "pos": "n",
-       "m": "وفاء للماركة",
+       "m": "وفاء للعلامة التجارية",
        "src": "book"
       },
       {
@@ -1310,7 +1310,7 @@ window.DATA = {
       {
        "w": "streaming",
        "pos": "n",
-       "m": "بث ومشاهدة أونلاين",
+       "m": "بث ومشاهدة عبر الإنترنت",
        "src": "curated"
       },
       {
@@ -1334,7 +1334,7 @@ window.DATA = {
       {
        "w": "digital footprint",
        "pos": "n",
-       "m": "أثرك الرقمي",
+       "m": "الأثر الرقمي",
        "src": "curated"
       },
       {
@@ -1346,7 +1346,7 @@ window.DATA = {
       {
        "w": "mindful spending",
        "pos": "n",
-       "m": "صرف بوعي",
+       "m": "الإنفاق بوعي",
        "src": "curated"
       },
       {
@@ -1359,7 +1359,7 @@ window.DATA = {
     },
     {
      "en": "Black Friday and Sales Culture",
-     "ar": "البلاك فرايداي وثقافة التخفيضات",
+     "ar": "الجمعة السوداء وثقافة التخفيضات",
      "words": [
       {
        "w": "purchase",
@@ -1370,19 +1370,19 @@ window.DATA = {
       {
        "w": "fall for",
        "pos": "v",
-       "m": "ينخدع بحاجة",
+       "m": "ينخدع بشيء",
        "src": "book"
       },
       {
        "w": "loss aversion",
        "pos": "n",
-       "m": "الخوف من الخسارة أكتر من الربح",
+       "m": "الخوف من الخسارة أكثر من الرغبة في الربح",
        "src": "book"
       },
       {
        "w": "urgency",
        "pos": "n",
-       "m": "إحساس إن لازم تتصرف بسرعة",
+       "m": "إحساس بضرورة التصرف بسرعة",
        "src": "book"
       },
       {
@@ -1418,7 +1418,7 @@ window.DATA = {
       {
        "w": "consumerism",
        "pos": "n",
-       "m": "ثقافة الشراء الزيادة",
+       "m": "ثقافة الشراء المفرط",
        "src": "curated"
       }
      ]
@@ -1430,30 +1430,30 @@ window.DATA = {
      "ar": "المعدود وغير المعدود",
      "points": [
       {
-       "ar": "المعدود بياخد a أو an وممكن يبقى جمع، وغير المعدود مابيتعدّش",
+       "ar": "يأخذ المعدود a أو an ويمكن أن يكون جمعًا، أما غير المعدود فلا يُعدّ",
        "en": "Countable nouns take a or an and can be plural, while uncountable nouns cannot be counted."
       },
       {
-       "ar": "بنستخدم much و little مع غير المعدود، و many و few مع المعدود",
+       "ar": "نستخدم much و little مع غير المعدود، و many و few مع المعدود",
        "en": "We use much and little with uncountable nouns, and many and few with countable nouns."
       },
       {
-       "ar": "some في الإثبات، و any في النفي والسؤال",
+       "ar": "نستخدم some في الإثبات، و any في النفي والسؤال",
        "en": "We use some in positive sentences and any in negatives and questions."
       }
      ],
      "examples": [
       {
        "en": "There is too much food waste in our city.",
-       "ar": "فيه هدر أكل كتير أوي في مدينتنا"
+       "ar": "في مدينتنا هدر كبير للطعام"
       },
       {
        "en": "How many products did you buy?",
-       "ar": "اشتريت كام منتج؟"
+       "ar": "كم منتجًا اشتريت؟"
       },
       {
        "en": "We don't have any leftovers today.",
-       "ar": "مفيش عندنا أي باقي أكل النهاردة"
+       "ar": "ليس لدينا أي بقايا طعام اليوم"
       }
      ]
     },
@@ -1462,26 +1462,26 @@ window.DATA = {
      "ar": "التعبير عن المستقبل",
      "points": [
       {
-       "ar": "will للقرار اللحظي أو التوقّع، و going to لخطة متحدّدة أو دليل واضح",
+       "ar": "يُستخدم will للقرار اللحظي أو التوقّع، و going to لخطة محدّدة أو دليل واضح",
        "en": "Will is for instant decisions and predictions, while going to is for plans and clear evidence."
       },
       {
-       "ar": "المضارع المستمر بيوصف ترتيب مؤكد في المستقبل",
+       "ar": "يصف المضارع المستمر ترتيبًا مؤكدًا في المستقبل",
        "en": "The present continuous describes a fixed arrangement in the future."
       }
      ],
      "examples": [
       {
        "en": "I'll buy it later, I promise.",
-       "ar": "هشتريه بعدين، أوعدك"
+       "ar": "سأشتريه لاحقًا، أعدك"
       },
       {
        "en": "We are going to start a food-waste campaign.",
-       "ar": "إحنا هنبدأ حملة ضد هدر الأكل"
+       "ar": "سنبدأ حملة ضد هدر الطعام"
       },
       {
        "en": "She is meeting the brand manager tomorrow.",
-       "ar": "هي قابلها مدير الماركة بكرة"
+       "ar": "ستقابل مدير العلامة التجارية غدًا"
       }
      ]
     },
@@ -1490,30 +1490,30 @@ window.DATA = {
      "ar": "أفعال الاستنتاج",
      "points": [
       {
-       "ar": "must بيدل إن إحنا متأكدين إن الحاجة صح",
+       "ar": "يدل must على أننا متأكدون من صحة الأمر",
        "en": "Must shows we are sure something is true."
       },
       {
-       "ar": "might و may و could بيدلوا على احتمال",
+       "ar": "تدل might و may و could على احتمال",
        "en": "Might, may and could show possibility."
       },
       {
-       "ar": "can't بيدل إن الحاجة مستحيلة",
+       "ar": "يدل can't على أن الأمر مستحيل",
        "en": "Can't shows that something is impossible."
       }
      ],
      "examples": [
       {
        "en": "The price must be a mistake.",
-       "ar": "السعر ده أكيد غلطة"
+       "ar": "هذا السعر خطأ بالتأكيد"
       },
       {
        "en": "The offer might end tonight.",
-       "ar": "العرض ممكن يخلص الليلة"
+       "ar": "قد ينتهي العرض الليلة"
       },
       {
        "en": "It can't be a real discount.",
-       "ar": "مستحيل يكون خصم حقيقي"
+       "ar": "من المستحيل أن يكون هذا خصمًا حقيقيًا"
       }
      ]
     }
@@ -1617,7 +1617,7 @@ window.DATA = {
       {
        "w": "wind turbine",
        "pos": "n",
-       "m": "توربينة هواء",
+       "m": "توربينة هوائية",
        "src": "curated"
       },
       {
@@ -1671,7 +1671,7 @@ window.DATA = {
       {
        "w": "irrigation",
        "pos": "n",
-       "m": "ري",
+       "m": "ريّ",
        "src": "curated"
       },
       {
@@ -1749,7 +1749,7 @@ window.DATA = {
       {
        "w": "carbon footprint",
        "pos": "n",
-       "m": "بصمتك الكربونية",
+       "m": "البصمة الكربونية",
        "src": "curated"
       },
       {
@@ -1785,50 +1785,50 @@ window.DATA = {
      "ar": "أفعال ناقصة لتقييم الأدلة",
      "points": [
       {
-       "ar": "بنستخدم may و might عشان نتكلم بحرص عن احتمال",
+       "ar": "نستخدم may و might للتحدث بحرص عن احتمال",
        "en": "We use may and might to speak carefully about possibility."
       },
       {
-       "ar": "بنستخدم could عشان نقترح احتمال أو قدرة",
+       "ar": "نستخدم could لطرح احتمال أو قدرة",
        "en": "We use could to suggest a possibility or a capability."
       },
       {
-       "ar": "بنستخدم must و can't عشان نوضّح درجة التأكد من الدليل",
+       "ar": "نستخدم must و can't لتوضيح درجة التأكد من الدليل",
        "en": "We use must and can't to show how certain we are about the evidence."
       }
      ],
      "examples": [
       {
        "en": "Rising sea levels may threaten coastal cities.",
-       "ar": "ارتفاع منسوب البحر ممكن يهدّد مدن ساحلية"
+       "ar": "قد يهدّد ارتفاع منسوب البحر مدنًا ساحلية"
       },
       {
        "en": "The data must be checked before we publish it.",
-       "ar": "البيانات لازم تتراجع قبل ما ننشرها"
+       "ar": "يجب مراجعة البيانات قبل نشرها"
       }
      ]
     },
     {
      "en": "Fronting",
-     "ar": "تقديم الكلمات للبداية",
+     "ar": "تقديم الكلمات إلى البداية",
      "points": [
       {
-       "ar": "التقديم معناه إننا ننقل كلمة أو عبارة لأول الجملة عشان نأكد عليها",
+       "ar": "التقديم هو نقل كلمة أو عبارة إلى أول الجملة للتأكيد عليها",
        "en": "Fronting means moving a word or phrase to the beginning of a sentence to give it emphasis."
       },
       {
-       "ar": "بنقدّم عبارات الزمان أو المكان أو السبب",
+       "ar": "نقدّم عبارات الزمان أو المكان أو السبب",
        "en": "We often front time, place or reason phrases."
       }
      ],
      "examples": [
       {
        "en": "In Egypt, food waste is a serious problem.",
-       "ar": "في مصر، هدر الأكل مشكلة خطيرة"
+       "ar": "في مصر، هدر الطعام مشكلة خطيرة"
       },
       {
        "en": "As a result of poor storage, bread goes bad quickly.",
-       "ar": "نتيجة التخزين السيئ، العيش بيبوظ بسرعة"
+       "ar": "بسبب سوء التخزين، يفسد الخبز سريعًا"
       }
      ]
     },
@@ -1837,26 +1837,26 @@ window.DATA = {
      "ar": "أدوات التعريف والتنكير",
      "points": [
       {
-       "ar": "a أو an للحاجة المفردة المعدودة اللي بنتكلم عنها لأول مرة",
+       "ar": "a أو an للاسم المفرد المعدود الذي نتحدث عنه لأول مرة",
        "en": "A or an is used for a singular countable thing mentioned for the first time."
       },
       {
-       "ar": "the للحاجة المعروفة أو اللي اتكلمنا عنها قبل كده",
+       "ar": "the للشيء المعروف أو الذي تحدثنا عنه سابقًا",
        "en": "The is used for something specific or already mentioned."
       },
       {
-       "ar": "مفيش أداة قبل الأسماء العامة الجمع أو غير المعدودة",
+       "ar": "لا تُستخدم أداة قبل الأسماء العامة الجمع أو غير المعدودة",
        "en": "No article is used before plural or uncountable nouns in a general sense."
       }
      ],
      "examples": [
       {
        "en": "Egypt is building a new wind farm.",
-       "ar": "مصر بتبني مزرعة رياح جديدة"
+       "ar": "تبني مصر مزرعة رياح جديدة"
       },
       {
        "en": "The farm will produce clean energy.",
-       "ar": "المزرعة هتنتج طاقة نظيفة"
+       "ar": "ستنتج المزرعة طاقة نظيفة"
       },
       {
        "en": "Renewable energy is the future.",

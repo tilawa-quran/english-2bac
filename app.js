@@ -19,7 +19,7 @@
   };
   function themeBtn() {
     var dark = getTheme() === 'dark';
-    return '<div class="iconbtn" onclick="__toggleTheme()" title="' + (dark ? 'وضع فاتح' : 'وضع داكن') + '">' +
+    return '<div class="iconbtn" onclick="__toggleTheme()" title="' + (dark ? 'الوضع الفاتح' : 'الوضع الداكن') + '">' +
       (dark ? '&#9728;' : '&#9790;') + '</div>';
   }
 
@@ -160,15 +160,15 @@
     var html = '<div class="hero"><div class="hero-row"><div class="grow">' +
       '<div class="kicker">English · 2<sup>nd</sup> Bac</div>' +
       '<h1>English 2 Bac</h1>' +
-      '<p>كلمات وقواعد إنجليزي تانية بكالوريا — الترم الأول</p>' +
+      '<p>كلمات وقواعد اللغة الإنجليزية للصف الثاني الثانوي — الفصل الدراسي الأول</p>' +
       '<div class="rule"></div></div>' +
       themeBtn() +
       '<div class="iconbtn" onclick="location.hash=\'#/about\'" title="عن التطبيق">&#9432;</div>' +
       '</div></div>' +
-      '<div class="search"><input id="q" type="search" autocomplete="off" placeholder="دوّر على كلمة أو معنى…" value="' + esc(state.q) + '"></div>' +
+      '<div class="search"><input id="q" type="search" autocomplete="off" placeholder="ابحث عن كلمة أو معنى…" value="' + esc(state.q) + '"></div>' +
       '<div id="results"></div>' +
       (IS_WEB ? '<div class="dlcard"><div class="dct"><div class="dt">حمّل التطبيق</div>' +
-        '<div class="ds">نفس التطبيق على الموبايل — 13.7 م.ب · شغال أوفلاين</div></div>' +
+        '<div class="ds">نفس التطبيق على الهاتف — 13.1 م.ب · يعمل دون إنترنت</div></div>' +
         '<a class="dlbtn" href="English2Bac.apk" download>&#8681; تنزيل</a></div>' : '') +
       '<div class="units" id="units">';
     D.units.forEach(function (u) {
@@ -182,7 +182,7 @@
         '<span><i class="dot"></i>' + esc(u.conceptAr || u.concept || '') + '</span></div>' +
         '</div></div>';
     });
-    html += '</div><div class="note">كل الكلمات والقواعد شغالة أوفلاين، والنطق بصوت مسجّل.</div>';
+    html += '</div><div class="note">جميع الكلمات والقواعد تعمل دون إنترنت، والنطق بصوت مسجّل.</div>';
     app.innerHTML = html;
     var input = document.getElementById('q');
     input.addEventListener('input', function () { state.q = input.value; runSearch(); });
@@ -210,7 +210,7 @@
     var hits = index().filter(function (r) {
       return norm(r.w.w).indexOf(q) >= 0 || norm(r.w.m).indexOf(q) >= 0;
     });
-    if (!hits.length) { box.innerHTML = '<div class="empty">مفيش كلمة بالبحث ده.</div>'; return; }
+    if (!hits.length) { box.innerHTML = '<div class="empty">لا توجد كلمة مطابقة لهذا البحث.</div>'; return; }
     var html = '<div class="searchcount">' + hits.length + ' نتيجة</div><div class="words">';
     hits.slice(0, 80).forEach(function (r) {
       html += '<div class="word" data-u="' + r.u.id + '" data-li="' + r.li + '" data-wi="' + r.wi + '" ' +
@@ -260,7 +260,7 @@
           '<div class="ttl"><div class="en">' + esc(g.en) + '</div><div class="ar">' + esc(g.ar) + '</div></div>' +
           '<div class="chev">&#8250;</div></div></div>';
       });
-      if (!(u.grammar || []).length) html += '<div class="empty">مفيش قواعد في الوحدة دي.</div>';
+      if (!(u.grammar || []).length) html += '<div class="empty">لا توجد قواعد في هذه الوحدة.</div>';
     }
     app.innerHTML = html;
     syncUI();
@@ -296,10 +296,10 @@
       '<div class="ded">إهداء: <b>لأخويا محمد خالد المتسيط الباشصيدلي</b></div>' +
       '<ul class="feats">' +
       '<li><span class="b">&#10003;</span><span>كلمات مختارة من دروس كتاب الوزارة، مقسّمة على الوحدات والدروس</span></li>' +
-      '<li><span class="b">&#9835;</span><span>دوس على أي كلمة تسمع معناها بالعربي ونطقها بالإنجليزي بصوت مسجّل</span></li>' +
-      '<li><span class="b">&#9998;</span><span>شرح القواعد بالعربي والإنجليزي، ومسموع كمان</span></li>' +
+      '<li><span class="b">&#9835;</span><span>اضغط على أي كلمة لتسمع معناها بالعربية ونطقها بالإنجليزية بصوت مسجّل</span></li>' +
+      '<li><span class="b">&#9998;</span><span>شرح القواعد بالعربية والإنجليزية، ومسموع أيضًا</span></li>' +
       '<li><span class="b">&#128269;</span><span>بحث فوري في الكلمات والمعاني</span></li>' +
-      '<li><span class="b">&#9681;</span><span>شغال أوفلاين بالكامل، ووضع فاتح وداكن</span></li>' +
+      '<li><span class="b">&#9681;</span><span>يعمل دون إنترنت بالكامل، مع وضع فاتح وداكن</span></li>' +
       '</ul>' +
       '<div class="btnrow go"><div class="btn" onclick="__startApp()">ابدأ</div></div>' +
       '</div>';
@@ -317,14 +317,14 @@
   function renderAbout() {
     var html = bar('عن التطبيق', 'English 2 Bac', '#/');
     html += '<div class="about">' +
-      '<div class="row"><div class="k">إيه التطبيق</div><div class="v">تطبيق لكلمات وقواعد اللغة الإنجليزية للصف الثاني الثانوي (تانية بكالوريا) — الترم الأول. الكلمات مختارة من دروس كتاب الوزارة (ومعاها كلمات إضافية من نفس الدرس)، مقسّمة على الوحدات والدروس، والدوس على أي كلمة بيشغّل معناها العربي ونطقها الإنجليزي بصوت مسجّل.</div></div>' +
-      '<div class="row"><div class="k">مين عمله</div><div class="v">حازم الزوز</div></div>' +
+      '<div class="row"><div class="k">ما هو التطبيق</div><div class="v">تطبيق لكلمات وقواعد اللغة الإنجليزية للصف الثاني الثانوي (تانية بكالوريا) — الترم الأول. الكلمات مختارة من دروس كتاب الوزارة (ومعاها كلمات إضافية من نفس الدرس)، مقسّمة على الوحدات والدروس، والضغط على أي كلمة يشغّل معناها العربي ونطقها الإنجليزي بصوت مسجّل.</div></div>' +
+      '<div class="row"><div class="k">من عمله</div><div class="v">حازم الزوز</div></div>' +
       '<div class="row"><div class="k">المحتوى مبني على</div><div class="v ltr">English — Egyptian Baccalaureate, 2nd Year, Part 1 (Ministry of Education, 2026)</div></div>' +
       '<div class="row"><div class="k">الكلمات من الكتاب / إضافية</div><div class="v ltr">87 / 118</div></div><div class="row"><div class="k">الإهداء</div><div class="v">لأخويا محمد خالد المتسيط الباشصيدلي</div></div>' +
-      '<div class="row"><div class="k">إصدار التطبيق</div><div class="v ltr">1.3</div></div>' +
-      '<div class="row"><div class="k">الصوت</div><div class="v">صوت مسجّل داخل التطبيق، وشغال من غير إنترنت.</div></div>' +
-      (IS_WEB ? '<div class="row"><div class="k">تحميل التطبيق</div><div class="v"><a href="English2Bac.apk" download style="color:var(--gold);font-weight:700">نزّل نسخة الأندرويد (13.7 م.ب)</a></div></div>' : '') +
-      '<div class="btnrow"><div class="btn ghost" onclick="location.hash=\'#/intro\'">شوف شاشة البداية</div>' +
+      '<div class="row"><div class="k">إصدار التطبيق</div><div class="v ltr">1.4</div></div>' +
+      '<div class="row"><div class="k">الصوت</div><div class="v">صوت مسجّل داخل التطبيق، ويعمل دون إنترنت.</div></div>' +
+      (IS_WEB ? '<div class="row"><div class="k">تحميل التطبيق</div><div class="v"><a href="English2Bac.apk" download style="color:var(--gold);font-weight:700">نزِّل نسخة الأندرويد (13.1 م.ب)</a></div></div>' : '') +
+      '<div class="btnrow"><div class="btn ghost" onclick="location.hash=\'#/intro\'">اعرض شاشة البداية</div>' +
       '<div class="btn" onclick="__toggleTheme()">' + (getTheme() === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن') + '</div></div>' +
       '</div>';
     app.innerHTML = html;
