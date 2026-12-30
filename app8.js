@@ -513,7 +513,7 @@
     }
     for (var i = 1; i <= 5; i++) {
       var sc = document.createElement('script');
-      sc.src = 'data-u' + i + '.js';
+      sc.src = 'data-u' + i + '.js?v=2';
       sc.onload = done;
       sc.onerror = done;
       document.head.appendChild(sc);
